@@ -1,0 +1,33 @@
+services:
+
+  eureka-server:
+    image: eureka-demo:0.0.1-SNAPSHOT
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - dkr-network
+
+  dockerr-demo:
+    image: dockerr-demo:0.0.1-SNAPSHOT
+    container_name: dockerr-demo
+    ports:
+      - "8080:8080"
+    depends_on:
+      - eureka-server
+    networks:
+      - dkr-network
+
+  dockerr-demo1:
+    image: dockerr-demo1:0.0.1-SNAPSHOT
+    container_name: dockerr-demo1
+    ports:
+      - "8081:8081"
+    depends_on:
+      - eureka-server
+    networks:
+      - dkr-network
+
+networks:
+  dkr-network:
+    external: true
